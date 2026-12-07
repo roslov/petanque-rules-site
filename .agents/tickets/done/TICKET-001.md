@@ -1,7 +1,7 @@
 ---
 id: TICKET-001
 title: "Vendor and structure UK/EN/FR petanque rules data and UI localization strings"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
 assigned_to: dev-rules-data
@@ -10,7 +10,7 @@ retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-07T23:38:00Z"
-updated_at: "2026-12-07T23:39:00Z"
+updated_at: "2026-12-07T23:42:00Z"
 ---
 
 # [TICKET-001] Vendor and structure UK/EN/FR petanque rules data and UI localization strings
@@ -96,3 +96,5 @@ To work both via `http://` and directly via `file://` without CORS restrictions 
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-07T23:38:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-07T23:39:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated spec and DAG; moved to `in-progress/` on branch `ticket/TICKET-001-rules-data`. |
+| 2026-12-07T23:41:45Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | Verified commit `0bf4f13` (6 sections, 45 articles with `20a`, 1:1 UK/EN/FR parity). |
+| 2026-12-07T23:42:00Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-001-rules-data` into `main` and moved ticket to `done/`. |

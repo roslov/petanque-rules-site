@@ -1,18 +1,18 @@
 ---
 id: TICKET-003
 title: "Implement vanilla JS navigation, language switching, search, and article comparison"
-status: backlog
+status: in-progress
 priority: P1
 depends_on:
   - "TICKET-001"
   - "TICKET-002"
-assigned_to: unassigned
-branch: ""
+assigned_to: dev-vanilla-js
+branch: "ticket/TICKET-003-vanilla-js-app"
 retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-07T23:38:00Z"
-updated_at: "2026-12-07T23:38:00Z"
+updated_at: "2026-12-07T23:42:00Z"
 ---
 
 # [TICKET-003] Implement vanilla JS navigation, language switching, search, and article comparison
@@ -60,3 +60,4 @@ With structured UK/EN/FR rules data (`TICKET-001`) and the semantic HTML/CSS she
 | Timestamp (UTC) | Transition | Status | Retry | Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-07T23:38:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
+| 2026-12-07T23:42:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Unblocked after `TICKET-001` & `TICKET-002` merged to `main`; moved to `in-progress/` on branch `ticket/TICKET-003-vanilla-js-app`. Note: `data/rules-data.js` has 6 sections and 45 articles (including `20a`). |

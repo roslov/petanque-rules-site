@@ -26,52 +26,53 @@
   },
   "columns": {
     "backlog": [
-      "TICKET-003",
       "TICKET-004"
     ],
     "in-progress": [
-      "TICKET-001",
-      "TICKET-002"
+      "TICKET-003"
     ],
     "qa": [],
-    "done": []
+    "done": [
+      "TICKET-001",
+      "TICKET-002"
+    ]
   },
   "tickets": {
     "TICKET-001": {
       "title": "Vendor and structure UK/EN/FR petanque rules data and UI localization strings",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
       "assigned_to": "dev-rules-data",
       "branch": "ticket/TICKET-001-rules-data",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-001.md"
+      "path": ".agents/tickets/done/TICKET-001.md"
     },
     "TICKET-002": {
       "title": "Create semantic HTML5 shell and professional editorial CSS design system",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
       "assigned_to": "dev-html-css",
       "branch": "ticket/TICKET-002-html-css",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-002.md"
+      "path": ".agents/tickets/done/TICKET-002.md"
     },
     "TICKET-003": {
       "title": "Implement vanilla JS navigation, language switching, search, and article comparison",
-      "status": "backlog",
+      "status": "in-progress",
       "priority": "P1",
       "depends_on": [
         "TICKET-001",
         "TICKET-002"
       ],
-      "assigned_to": "unassigned",
+      "assigned_to": "dev-vanilla-js",
       "branch": "ticket/TICKET-003-vanilla-js-app",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/backlog/TICKET-003.md"
+      "path": ".agents/tickets/in-progress/TICKET-003.md"
     },
     "TICKET-004": {
       "title": "Add offline automated verification test suite and project README",

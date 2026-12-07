@@ -1,7 +1,7 @@
 ---
 id: TICKET-002
 title: "Create semantic HTML5 shell and professional editorial CSS design system"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
 assigned_to: dev-html-css
@@ -10,7 +10,7 @@ retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-07T23:38:00Z"
-updated_at: "2026-12-07T23:39:00Z"
+updated_at: "2026-12-07T23:42:00Z"
 ---
 
 # [TICKET-002] Create semantic HTML5 shell and professional editorial CSS design system
@@ -67,3 +67,5 @@ To allow parallel development with `TICKET-001` (data) and clean integration wit
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-07T23:38:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-07T23:39:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated spec and DAG; moved to `in-progress/` on branch `ticket/TICKET-002-html-css`. |
+| 2026-12-07T23:41:45Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | Verified commit `f167fc3` (semantic HTML5 shell, editorial CSS, zero CDN). |
+| 2026-12-07T23:42:00Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-002-html-css` into `main` (`2d10372`) and moved ticket to `done/`. |
