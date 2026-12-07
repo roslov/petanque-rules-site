@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "petanque-rules-site",
+    "commands": {
+      "test": "python3 tests/verify_data.py && node --test tests/verify_app.mjs",
+      "lint": "python3 -m py_compile scripts/fetch_rules.py tests/verify_data.py && node --check data/rules-data.js && node --check data/ui-strings.js && node --check js/app.js",
+      "typecheck": "none"
+    },
+    "mcp_tracker": {
+      "enabled": false,
+      "server_name": "{{MCP_TRACKER_SERVER}}",
+      "project_key": "{{MCP_TRACKER_PROJECT_KEY}}"
+    }
+  },
+  "policy": {
+    "pipeline": [
+      "ba-analyst",
+      "pm-manager",
+      "dev-engineer",
+      "qa-verifier",
+      "pm-manager"
+    ],
+    "max_qa_retries": 2,
+    "require_git_worktree_for_dev": true
+  },
+  "columns": {
+    "backlog": [
+      "TICKET-003",
+      "TICKET-004"
+    ],
+    "in-progress": [
+      "TICKET-001",
+      "TICKET-002"
+    ],
+    "qa": [],
+    "done": []
+  },
+  "tickets": {
+    "TICKET-001": {
+      "title": "Vendor and structure UK/EN/FR petanque rules data and UI localization strings",
+      "status": "in-progress",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-rules-data",
+      "branch": "ticket/TICKET-001-rules-data",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/in-progress/TICKET-001.md"
+    },
+    "TICKET-002": {
+      "title": "Create semantic HTML5 shell and professional editorial CSS design system",
+      "status": "in-progress",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-html-css",
+      "branch": "ticket/TICKET-002-html-css",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/in-progress/TICKET-002.md"
+    },
+    "TICKET-003": {
+      "title": "Implement vanilla JS navigation, language switching, search, and article comparison",
+      "status": "backlog",
+      "priority": "P1",
+      "depends_on": [
+        "TICKET-001",
+        "TICKET-002"
+      ],
+      "assigned_to": "unassigned",
+      "branch": "ticket/TICKET-003-vanilla-js-app",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/backlog/TICKET-003.md"
+    },
+    "TICKET-004": {
+      "title": "Add offline automated verification test suite and project README",
+      "status": "backlog",
+      "priority": "P1",
+      "depends_on": [
+        "TICKET-001",
+        "TICKET-002",
+        "TICKET-003"
+      ],
+      "assigned_to": "unassigned",
+      "branch": "ticket/TICKET-004-tests-readme",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/backlog/TICKET-004.md"
+    }
+  }
+}
