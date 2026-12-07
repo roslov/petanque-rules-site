@@ -1,0 +1,199 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+const require = createRequire(import.meta.url);
+
+const app = require(path.join(REPO_ROOT, 'js', 'app.js'));
+const rulesData = require(path.join(REPO_ROOT, 'data', 'rules-data.js'));
+
+const indexHtml = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+const mainCss = fs.readFileSync(path.join(REPO_ROOT, 'styles', 'main.css'), 'utf8');
+
+test('index.html wires local assets and has no external script/stylesheet dependencies', () => {
+  assert.match(indexHtml, /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']styles\/main\.css["']/i);
+  assert.match(indexHtml, /<script\b[^>]*src=["']data\/rules-data\.js["']/i);
+  assert.match(indexHtml, /<script\b[^>]*src=["']data\/ui-strings\.js["']/i);
+  assert.match(indexHtml, /<script\b[^>]*src=["']js\/app\.js["']/i);
+
+  assert.doesNotMatch(
+    indexHtml,
+    /<script\b[^>]*src=["']https?:\/\//i,
+    'index.html must not load external scripts'
+  );
+  assert.doesNotMatch(
+    indexHtml,
+    /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']https?:\/\//i,
+    'index.html must not load external stylesheets'
+  );
+
+  const requiredIds = [
+    'menu-toggle',
+    'sidebar',
+    'sidebar-close',
+    'sidebar-backdrop',
+    'lang-switcher',
+    'compare-toggle',
+    'compare-bar',
+    'search-input',
+    'search-clear',
+    'search-status',
+    'toc-nav',
+    'article-section-label',
+    'copy-link-btn',
+    'copy-feedback',
+    'reader-view',
+    'compare-view',
+    'prev-article-btn',
+    'next-article-btn',
+    'main-content'
+  ];
+
+  for (const id of requiredIds) {
+    assert.match(
+      indexHtml,
+      new RegExp(`id=["']${id}["']`),
+      `Missing required DOM hook id="${id}" in index.html`
+    );
+  }
+});
+
+test('styles/main.css has balanced braces, :root tokens, responsive and print media rules', () => {
+  let depth = 0;
+  for (const ch of mainCss) {
+    if (ch === '{') depth += 1;
+    if (ch === '}') depth -= 1;
+    assert.ok(depth >= 0, 'Unexpected closing brace in styles/main.css');
+  }
+  assert.equal(depth, 0, 'Unbalanced braces in styles/main.css');
+
+  assert.match(mainCss, /:root\s*\{/, 'Expected :root CSS custom properties');
+  assert.match(mainCss, /--[a-z0-9-]+\s*:/i, 'Expected CSS custom property declarations');
+  assert.match(mainCss, /@media\s*\([^)]*(?:max-width|min-width)/i, 'Expected responsive @media rules');
+  assert.match(mainCss, /@media\s+print\b/i, 'Expected @media print rules');
+});
+
+test('normalizeCompareLangs handles 2- and 3-language normalization and fallbacks', () => {
+  assert.deepEqual(app.normalizeCompareLangs(['en', 'fr'], 'uk'), ['en', 'fr']);
+  assert.deepEqual(app.normalizeCompareLangs('uk,en,fr', 'uk'), ['uk', 'en', 'fr']);
+  assert.deepEqual(app.normalizeCompareLangs(['FR', 'fr', 'invalid'], 'en'), ['en', 'fr']);
+  assert.deepEqual(app.normalizeCompareLangs([], 'fr'), ['fr', 'uk']);
+  assert.deepEqual(app.normalizeCompareLangs(null, 'invalid'), ['uk', 'en']);
+});
+
+test('parseHash parses full hashes, shorthand hashes, and invalid inputs safely', () => {
+  assert.deepEqual(app.parseHash(''), { lang: null, article: null, compare: null });
+  assert.deepEqual(app.parseHash(null), { lang: null, article: null, compare: null });
+  assert.deepEqual(app.parseHash('#article-6'), {
+    lang: null,
+    article: 'article-6',
+    compare: null
+  });
+  assert.deepEqual(app.parseHash('#lang=en&article=article-20a'), {
+    lang: 'en',
+    article: 'article-20a',
+    compare: null
+  });
+  assert.deepEqual(app.parseHash('#lang=fr&article=article-2a&compare=fr,uk'), {
+    lang: 'fr',
+    article: 'article-2a',
+    compare: ['fr', 'uk']
+  });
+  assert.deepEqual(app.parseHash('#lang=uk&article=article-1&compare=uk,en,fr'), {
+    lang: 'uk',
+    article: 'article-1',
+    compare: ['uk', 'en', 'fr']
+  });
+  assert.deepEqual(app.parseHash('#lang=de&article=article-5'), {
+    lang: null,
+    article: 'article-5',
+    compare: null
+  });
+});
+
+test('buildHash constructs canonical hashes and normalizes invalid inputs', () => {
+  assert.equal(
+    app.buildHash({ lang: 'en', article: 'article-10' }),
+    '#lang=en&article=article-10'
+  );
+  assert.equal(
+    app.buildHash({ lang: 'fr', article: 'article-2a', compare: ['fr', 'en'] }),
+    '#lang=fr&article=article-2a&compare=fr,en'
+  );
+  assert.equal(
+    app.buildHash({ lang: 'uk', article: 'article-1', compare: ['uk', 'en', 'fr'] }),
+    '#lang=uk&article=article-1&compare=uk,en,fr'
+  );
+  assert.equal(
+    app.buildHash({ lang: 'invalid', article: 'article-1', compare: ['uk'] }),
+    '#lang=uk&article=article-1'
+  );
+});
+
+test('filterArticles searches across uk, en, fr and handles empty/non-matching queries', () => {
+  const all = rulesData.articles;
+  assert.equal(app.filterArticles(all, '', 'en').length, all.length);
+  assert.equal(app.filterArticles(all, '   ', 'uk').length, all.length);
+  assert.deepEqual(app.filterArticles(null, 'boule', 'en'), []);
+
+  const enJack = app.filterArticles(all, 'jack', 'en');
+  assert.ok(enJack.length > 0, 'Expected English search for "jack" to match articles');
+
+  const frBut = app.filterArticles(all, 'but', 'fr');
+  assert.ok(frBut.length > 0, 'Expected French search for "but" to match articles');
+
+  const ukKoshonet = app.filterArticles(all, 'кошонет', 'uk');
+  assert.ok(ukKoshonet.length > 0, 'Expected Ukrainian search for "кошонет" to match articles');
+
+  const byNumber = app.filterArticles(all, '20a', 'en');
+  assert.ok(
+    byNumber.some((a) => a.id === 'article-20a'),
+    'Expected search for "20a" to match article-20a'
+  );
+
+  assert.deepEqual(
+    app.filterArticles(all, 'zzzz-nonexistent-term-9999', 'en'),
+    []
+  );
+
+  // Invalid language falls back to default ('uk')
+  assert.equal(
+    app.filterArticles(all, 'кошонет', 'invalid').length,
+    ukKoshonet.length
+  );
+});
+
+test('getAdjacentArticleIds handles boundaries and unknown article IDs', () => {
+  const all = rulesData.articles;
+  const firstId = all[0].id;
+  const secondId = all[1].id;
+  const lastId = all[all.length - 1].id;
+  const prevLastId = all[all.length - 2].id;
+
+  assert.deepEqual(app.getAdjacentArticleIds(all, firstId), {
+    prev: null,
+    next: secondId
+  });
+  assert.deepEqual(app.getAdjacentArticleIds(all, secondId), {
+    prev: firstId,
+    next: all[2].id
+  });
+  assert.deepEqual(app.getAdjacentArticleIds(all, lastId), {
+    prev: prevLastId,
+    next: null
+  });
+  assert.deepEqual(app.getAdjacentArticleIds(all, 'article-unknown'), {
+    prev: null,
+    next: firstId
+  });
+  assert.deepEqual(app.getAdjacentArticleIds([], 'article-1'), {
+    prev: null,
+    next: null
+  });
+});
