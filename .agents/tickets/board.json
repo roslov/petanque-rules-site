@@ -26,14 +26,13 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [
-      "TICKET-004"
-    ],
+    "in-progress": [],
     "qa": [],
     "done": [
       "TICKET-001",
       "TICKET-002",
-      "TICKET-003"
+      "TICKET-003",
+      "TICKET-004"
     ]
   },
   "tickets": {
@@ -75,7 +74,7 @@
     },
     "TICKET-004": {
       "title": "Add offline automated verification test suite and project README",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [
         "TICKET-001",
@@ -86,7 +85,7 @@
       "branch": "ticket/TICKET-004-tests-readme",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-004.md"
+      "path": ".agents/tickets/done/TICKET-004.md"
     }
   }
 }
