@@ -1,19 +1,19 @@
 ---
 id: TICKET-004
 title: "Add offline automated verification test suite and project README"
-status: backlog
+status: in-progress
 priority: P1
 depends_on:
   - "TICKET-001"
   - "TICKET-002"
   - "TICKET-003"
-assigned_to: unassigned
-branch: ""
+assigned_to: dev-tests-readme
+branch: "ticket/TICKET-004-tests-readme"
 retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-07T23:38:00Z"
-updated_at: "2026-12-07T23:38:00Z"
+updated_at: "2026-12-07T23:45:30Z"
 ---
 
 # [TICKET-004] Add offline automated verification test suite and project README
@@ -64,3 +64,4 @@ It also needs a concise `README.md` explaining how to open/serve the static site
 | Timestamp (UTC) | Transition | Status | Retry | Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-07T23:38:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
+| 2026-12-07T23:45:30Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Unblocked after `TICKET-003` merged to `main`; moved to `in-progress/` on branch `ticket/TICKET-004-tests-readme`. Note: upstream `roslov/petanque-rules` (`main`) has 6 sections and 45 articles (`article-1`, `article-2`, `article-2a`, `article-3`..`article-20`, `article-20a`, `article-21`..`article-43`) — verify against these actual counts. |

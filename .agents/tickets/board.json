@@ -25,16 +25,15 @@
     "require_git_worktree_for_dev": true
   },
   "columns": {
-    "backlog": [
-      "TICKET-004"
-    ],
+    "backlog": [],
     "in-progress": [
-      "TICKET-003"
+      "TICKET-004"
     ],
     "qa": [],
     "done": [
       "TICKET-001",
-      "TICKET-002"
+      "TICKET-002",
+      "TICKET-003"
     ]
   },
   "tickets": {
@@ -62,7 +61,7 @@
     },
     "TICKET-003": {
       "title": "Implement vanilla JS navigation, language switching, search, and article comparison",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [
         "TICKET-001",
@@ -72,22 +71,22 @@
       "branch": "ticket/TICKET-003-vanilla-js-app",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-003.md"
+      "path": ".agents/tickets/done/TICKET-003.md"
     },
     "TICKET-004": {
       "title": "Add offline automated verification test suite and project README",
-      "status": "backlog",
+      "status": "in-progress",
       "priority": "P1",
       "depends_on": [
         "TICKET-001",
         "TICKET-002",
         "TICKET-003"
       ],
-      "assigned_to": "unassigned",
+      "assigned_to": "dev-tests-readme",
       "branch": "ticket/TICKET-004-tests-readme",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/backlog/TICKET-004.md"
+      "path": ".agents/tickets/in-progress/TICKET-004.md"
     }
   }
 }
