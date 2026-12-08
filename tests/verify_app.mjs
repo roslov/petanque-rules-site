@@ -268,3 +268,62 @@ test('localized developer attribution is defined in ui-strings, wired in index.h
     'Expected .footer-developer styling rule in styles/main.css'
   );
 });
+
+test('getArticleEyebrow deduplicates numbered article headings across all 46 articles and languages', () => {
+  assert.equal(typeof app.getArticleEyebrow, 'function');
+  assert.equal(rulesData.articles.length, 46);
+
+  for (const article of rulesData.articles) {
+    for (const lang of app.SUPPORTED_LANGS) {
+      const content = article[lang];
+      const eyebrow = app.getArticleEyebrow(content);
+      assert.ok(
+        eyebrow.length > 0,
+        `Expected non-empty eyebrow for ${article.id} (${lang})`
+      );
+      if (article.id !== 'sources') {
+        assert.ok(
+          !eyebrow.includes(content.title),
+          `Expected eyebrow "${eyebrow}" for ${article.id} (${lang}) not to contain title "${content.title}"`
+        );
+        assert.ok(
+          !/[.\s]$/.test(eyebrow),
+          `Expected eyebrow "${eyebrow}" for ${article.id} (${lang}) not to end with period or whitespace`
+        );
+      }
+    }
+  }
+});
+
+test('getArticleEyebrow returns expected labels for representative articles, edge cases, and invalid inputs', () => {
+  const byId = Object.fromEntries(rulesData.articles.map((a) => [a.id, a]));
+
+  assert.equal(app.getArticleEyebrow(byId['article-1'].uk), 'Стаття 1');
+  assert.equal(app.getArticleEyebrow(byId['article-1'].en), 'Article 1');
+  assert.equal(app.getArticleEyebrow(byId['article-1'].fr), 'Article 1');
+
+  assert.equal(app.getArticleEyebrow(byId['article-2a'].uk), 'Стаття 2а');
+  assert.equal(app.getArticleEyebrow(byId['article-2a'].en), 'Article 2a');
+  assert.equal(app.getArticleEyebrow(byId['article-2a'].fr), 'Article 2 bis');
+
+  assert.equal(app.getArticleEyebrow(byId['article-20a'].uk), 'Стаття 20а');
+  assert.equal(app.getArticleEyebrow(byId['article-20a'].en), 'Article 20a');
+  assert.equal(app.getArticleEyebrow(byId['article-20a'].fr), 'Article 20 bis');
+
+  // French trailing-period heading
+  assert.equal(app.getArticleEyebrow(byId['article-24'].uk), 'Стаття 24');
+  assert.equal(app.getArticleEyebrow(byId['article-24'].en), 'Article 24');
+  assert.equal(app.getArticleEyebrow(byId['article-24'].fr), 'Article 24');
+
+  // Non-numbered special entry
+  assert.equal(app.getArticleEyebrow(byId.sources.uk), 'Джерела');
+  assert.equal(app.getArticleEyebrow(byId.sources.en), 'Sources');
+  assert.equal(app.getArticleEyebrow(byId.sources.fr), 'Sources');
+
+  // Invalid/empty inputs
+  assert.equal(app.getArticleEyebrow(null), '');
+  assert.equal(app.getArticleEyebrow(undefined), '');
+  assert.equal(app.getArticleEyebrow({}), '');
+  assert.equal(app.getArticleEyebrow({ heading: '   ', title: 'Test' }), '');
+  assert.equal(app.getArticleEyebrow({ heading: 123, title: 'Test' }), '');
+});
