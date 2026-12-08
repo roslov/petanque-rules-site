@@ -16,7 +16,8 @@
     compareLanguages: 'compareSelectLanguages',
     previousArticle: 'prevArticle',
     nextArticle: 'nextArticle',
-    sourceAttribution: 'sourceAttribution'
+    sourceAttribution: 'sourceAttribution',
+    developerAttribution: 'developerAttribution'
   };
 
   /* ==========================================================================
