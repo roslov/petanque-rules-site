@@ -1,16 +1,16 @@
 ---
 id: TICKET-006
 title: "Fix duplicated search clear icon and add nested list CSS styling"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
-assigned_to: dev-css-search-nested-lists
+assigned_to: dev-css-search-lists
 branch: "ticket/TICKET-006-css-search-nested-lists"
 retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-08T00:15:00Z"
-updated_at: "2026-12-08T00:15:30Z"
+updated_at: "2026-12-08T00:17:00Z"
 ---
 
 # [TICKET-006] Fix duplicated search clear icon and add nested list CSS styling
@@ -58,3 +58,6 @@ Two visual/UI defects were reported in `styles/main.css`:
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-08T00:15:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-08T00:15:30Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated DAG & exclusive file ownership; moved to `in-progress/` for `dev-css-search-nested-lists` on `ticket/TICKET-006-css-search-nested-lists`. |
+| 2026-12-08T00:16:17Z | `dev-engineer -> qa-verifier` | `READY_FOR_QA` | 0 | Implemented search cancel suppression & nested list CSS + regression tests (`d9c954e`). |
+| 2026-12-08T00:16:49Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | All ACs and offline verification commands passed. |
+| 2026-12-08T00:17:00Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-006-css-search-nested-lists` into `main` and moved ticket to `done/`. |

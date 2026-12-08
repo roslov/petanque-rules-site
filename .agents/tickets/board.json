@@ -27,15 +27,15 @@
   "columns": {
     "backlog": [],
     "in-progress": [
-      "TICKET-005",
-      "TICKET-006"
+      "TICKET-005"
     ],
     "qa": [],
     "done": [
       "TICKET-001",
       "TICKET-002",
       "TICKET-003",
-      "TICKET-004"
+      "TICKET-004",
+      "TICKET-006"
     ]
   },
   "tickets": {
@@ -103,14 +103,14 @@
     },
     "TICKET-006": {
       "title": "Fix duplicated search clear icon and add nested list CSS styling",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
-      "assigned_to": "dev-css-search-nested-lists",
+      "assigned_to": "dev-css-search-lists",
       "branch": "ticket/TICKET-006-css-search-nested-lists",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-006.md"
+      "path": ".agents/tickets/done/TICKET-006.md"
     }
   }
 }
