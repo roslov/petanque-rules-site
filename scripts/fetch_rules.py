@@ -25,6 +25,17 @@ SOURCES = {
 }
 LANGUAGES = ["uk", "en", "fr"]
 
+SOURCES_SECTION_TITLES = {
+    "uk": "Джерела",
+    "en": "Sources",
+    "fr": "Sources",
+}
+SOURCES_ARTICLE_META = {
+    "uk": {"heading": "Джерела", "title": "Джерела та затвердження правил"},
+    "en": {"heading": "Sources", "title": "Sources & Ratification"},
+    "fr": {"heading": "Sources", "title": "Sources et validation"},
+}
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
@@ -80,8 +91,36 @@ def normalize_anchor(href: str) -> str:
     return "#"
 
 
+def _linkify_bare_urls(html_fragment: str) -> str:
+    """Convert bare http(s) URLs outside <a>/<code>/HTML tags into clickable links."""
+    parts = re.split(r"(<a\b[^>]*>.*?</a>|<code\b[^>]*>.*?</code>|<[^>]+>)", html_fragment, flags=re.IGNORECASE | re.DOTALL)
+
+    def _bare_url_repl(match: re.Match[str]) -> str:
+        url = match.group(0)
+        trailing = ""
+        while url:
+            if url[-1] in ".,;:!?":
+                trailing = url[-1] + trailing
+                url = url[:-1]
+            elif url[-1] == ")" and url.count(")") > url.count("("):
+                trailing = ")" + trailing
+                url = url[:-1]
+            elif url[-1] == "]" and url.count("]") > url.count("["):
+                trailing = "]" + trailing
+                url = url[:-1]
+            else:
+                break
+        if not url:
+            return match.group(0)
+        return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{url}</a>{trailing}'
+
+    for idx in range(0, len(parts), 2):
+        parts[idx] = re.sub(r"https?://[^\s<>\"']+", _bare_url_repl, parts[idx])
+    return "".join(parts)
+
+
 def render_inline_html(text: str) -> str:
-    """Escape HTML and render safe inline markdown (links, bold, italic, code)."""
+    """Escape HTML and render safe inline markdown (links, bare URLs, bold, italic, code)."""
     escaped = html.escape(text, quote=True)
 
     # Inline code: `code`
@@ -103,6 +142,9 @@ def render_inline_html(text: str) -> str:
 
     # Italic: *text* (avoid matching inside already-rendered tags)
     escaped = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", escaped)
+
+    # Bare URLs: https://... or http://...
+    escaped = _linkify_bare_urls(escaped)
 
     return escaped
 
@@ -277,7 +319,7 @@ def html_to_plain_text(html_content: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def parse_document(md_text: str) -> dict[str, Any]:
+def parse_document(md_text: str, lang: str = "en") -> dict[str, Any]:
     """Parse a single language markdown file into title, sections, and articles."""
     doc_title = ""
     sections: list[dict[str, Any]] = []
@@ -286,11 +328,25 @@ def parse_document(md_text: str) -> dict[str, Any]:
     current_section_idx = 0
     current_article: dict[str, Any] | None = None
     body_lines: list[str] = []
+    sources_md: str = ""
 
-    def finalize_article() -> None:
-        nonlocal current_article
+    def finalize_article(extract_trailing_sources: bool = False) -> None:
+        nonlocal current_article, sources_md
         if current_article is not None:
-            raw_body = "\n".join(body_lines).strip()
+            article_lines = list(body_lines)
+            if extract_trailing_sources:
+                hr_idx = None
+                for i, bline in enumerate(article_lines):
+                    if re.match(r"^\s*---+\s*$", bline):
+                        hr_idx = i
+                        break
+                if hr_idx is not None:
+                    trailing = "\n".join(article_lines[hr_idx + 1 :]).strip()
+                    if trailing:
+                        article_lines = article_lines[:hr_idx]
+                        sources_md = trailing
+
+            raw_body = "\n".join(article_lines).strip()
             rendered_html = markdown_to_html(raw_body)
             plain_text = html_to_plain_text(rendered_html)
             current_article["html"] = rendered_html
@@ -336,7 +392,33 @@ def parse_document(md_text: str) -> dict[str, Any]:
         if current_article is not None:
             body_lines.append(line)
 
-    finalize_article()
+    finalize_article(extract_trailing_sources=True)
+
+    if sources_md:
+        current_section_idx += 1
+        sources_section_id = f"section-{current_section_idx}"
+        sections.append(
+            {
+                "order": current_section_idx,
+                "title": SOURCES_SECTION_TITLES.get(lang, "Sources"),
+                "articleIds": ["sources"],
+            }
+        )
+        sources_html = markdown_to_html(sources_md)
+        sources_text = html_to_plain_text(sources_html)
+        meta = SOURCES_ARTICLE_META.get(lang, SOURCES_ARTICLE_META["en"])
+        articles.append(
+            {
+                "id": "sources",
+                "number": "§",
+                "sectionId": sources_section_id,
+                "heading": meta["heading"],
+                "title": meta["title"],
+                "html": sources_html,
+                "text": sources_text,
+            }
+        )
+
     return {
         "title": doc_title,
         "sections": sections,
@@ -348,7 +430,7 @@ def build_dataset() -> dict[str, Any]:
     parsed: dict[str, dict[str, Any]] = {}
     for lang in LANGUAGES:
         raw_md = fetch_markdown(SOURCES[lang])
-        parsed[lang] = parse_document(raw_md)
+        parsed[lang] = parse_document(raw_md, lang=lang)
 
     # Validate structural parity across UK / EN / FR
     section_counts = {lang: len(parsed[lang]["sections"]) for lang in LANGUAGES}
