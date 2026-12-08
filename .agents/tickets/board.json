@@ -26,9 +26,7 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [
-      "TICKET-007"
-    ],
+    "in-progress": [],
     "qa": [],
     "done": [
       "TICKET-001",
@@ -37,6 +35,7 @@
       "TICKET-004",
       "TICKET-005",
       "TICKET-006",
+      "TICKET-007",
       "TICKET-008"
     ]
   },
@@ -116,14 +115,14 @@
     },
     "TICKET-007": {
       "title": "Extract sources into dedicated section and linkify bare URLs across UK/EN/FR",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
       "assigned_to": "dev-sources-linkify",
       "branch": "ticket/TICKET-007-sources-section-linkify",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-007.md"
+      "path": ".agents/tickets/done/TICKET-007.md"
     },
     "TICKET-008": {
       "title": "Add localized developer attribution to UI strings, footer, styles, and app tests",

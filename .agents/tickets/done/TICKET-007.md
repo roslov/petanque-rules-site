@@ -1,7 +1,7 @@
 ---
 id: TICKET-007
 title: "Extract sources into dedicated section and linkify bare URLs across UK/EN/FR"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
 assigned_to: dev-sources-linkify
@@ -10,7 +10,7 @@ retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-08T00:26:00Z"
-updated_at: "2026-12-08T00:27:00Z"
+updated_at: "2026-12-08T00:30:30Z"
 ---
 
 # [TICKET-007] Extract sources into dedicated section and linkify bare URLs across UK/EN/FR
@@ -64,3 +64,6 @@ We need to:
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-08T00:26:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-08T00:27:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated completeness, exclusive ownership, and DAG; moved to `in-progress/` on branch `ticket/TICKET-007-sources-section-linkify`. |
+| 2026-12-08T00:29:21Z | `dev-engineer -> qa-verifier` | `READY_FOR_QA` | 0 | Implemented on `ticket/TICKET-007-sources-section-linkify` (`4904ab7`). |
+| 2026-12-08T00:29:52Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | All 4 ACs and offline checks verified by `qa-verifier-3`. |
+| 2026-12-08T00:30:30Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-007-sources-section-linkify` locally into `main` and moved ticket to `done/`. |
