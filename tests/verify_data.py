@@ -7,8 +7,13 @@ import re
 import subprocess
 import sys
 import unittest
+from html.parser import HTMLParser
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from scripts.fetch_rules import markdown_to_html
 RULES_JSON_PATH = os.path.join(REPO_ROOT, "data", "rules.json")
 RULES_DATA_JS_PATH = os.path.join(REPO_ROOT, "data", "rules-data.js")
 UI_STRINGS_JS_PATH = os.path.join(REPO_ROOT, "data", "ui-strings.js")
@@ -186,9 +191,155 @@ process.stdout.write(JSON.stringify(out));
                 f"ui-strings.js languages subkey mismatch for {lang}",
             )
 
+    def test_nested_lists_and_balanced_list_tags(self):
+        class ListTagChecker(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.errors = []
+                self.has_nested_list_in_li = False
+
+            def handle_starttag(self, tag, attrs):
+                if tag in ("ul", "ol", "li"):
+                    if tag in ("ul", "ol") and "li" in self.stack:
+                        self.has_nested_list_in_li = True
+                    self.stack.append(tag)
+
+            def handle_endtag(self, tag):
+                if tag in ("ul", "ol", "li"):
+                    if not self.stack or self.stack[-1] != tag:
+                        self.errors.append(f"Mismatched closing </{tag}> (stack={self.stack})")
+                    else:
+                        self.stack.pop()
+
+        expected_nested = {
+            ("article-7", "uk"),
+            ("article-7", "en"),
+            ("article-20a", "uk"),
+            ("article-20a", "en"),
+            ("article-20a", "fr"),
+            ("article-36", "uk"),
+            ("article-36", "en"),
+            ("article-36", "fr"),
+        }
+        for article in self.data["articles"]:
+            aid = article["id"]
+            for lang in EXPECTED_LANGUAGES:
+                html_str = article[lang]["html"]
+                checker = ListTagChecker()
+                checker.feed(html_str)
+                checker.close()
+                self.assertEqual(
+                    checker.errors,
+                    [],
+                    f"Unbalanced list tags in {aid}.{lang}: {checker.errors}",
+                )
+                self.assertEqual(
+                    checker.stack,
+                    [],
+                    f"Unclosed list tags in {aid}.{lang}: {checker.stack}",
+                )
+                if (aid, lang) in expected_nested:
+                    self.assertTrue(
+                        checker.has_nested_list_in_li,
+                        f"Expected nested <ul>/<ol> inside <li> in {aid}.{lang}",
+                    )
+
+
+class TestMarkdownToHtmlNestedLists(unittest.TestCase):
+    def test_ul_nested_inside_ol_preserves_ol_continuity(self):
+        md = (
+            "1. First item:\n"
+            "    - Sub A\n"
+            "    - Sub B\n"
+            "2. Second item\n"
+        )
+        out = markdown_to_html(md)
+        self.assertEqual(
+            out,
+            "<ol><li>First item:<ul><li>Sub A</li><li>Sub B</li></ul></li><li>Second item</li></ol>",
+        )
+
+    def test_ol_nested_inside_ul(self):
+        md = (
+            "- Outer one:\n"
+            "  1. Inner one\n"
+            "  2. Inner two\n"
+            "- Outer two\n"
+        )
+        out = markdown_to_html(md)
+        self.assertEqual(
+            out,
+            "<ul><li>Outer one:<ol><li>Inner one</li><li>Inner two</li></ol></li><li>Outer two</li></ul>",
+        )
+
+    def test_multilevel_nested_lists(self):
+        md = (
+            "- Level 1\n"
+            "  - Level 2\n"
+            "    - Level 3a\n"
+            "    - Level 3b\n"
+            "  - Level 2b\n"
+            "- Level 1b\n"
+        )
+        out = markdown_to_html(md)
+        self.assertEqual(
+            out,
+            "<ul><li>Level 1<ul><li>Level 2<ul><li>Level 3a</li><li>Level 3b</li></ul></li>"
+            "<li>Level 2b</li></ul></li><li>Level 1b</li></ul>",
+        )
+
+    def test_continuation_lines_and_paragraphs_inside_li(self):
+        md = (
+            "1. First item\n"
+            "   continued on next line.\n"
+            "\n"
+            "    Second paragraph inside item 1.\n"
+            "\n"
+            "2. Second item\n"
+        )
+        out = markdown_to_html(md)
+        self.assertEqual(
+            out,
+            "<ol><li>First item continued on next line.<p>Second paragraph inside item 1.</p></li>"
+            "<li>Second item</li></ol>",
+        )
+
+    def test_ol_start_attribute_after_unindented_interruption(self):
+        md = (
+            "1. First\n"
+            "\n"
+            "Interrupting paragraph.\n"
+            "\n"
+            "3. Third\n"
+            "4. Fourth\n"
+        )
+        out = markdown_to_html(md)
+        self.assertEqual(
+            out,
+            "<ol><li>First</li></ol>\n<p>Interrupting paragraph.</p>\n"
+            '<ol start="3"><li>Third</li><li>Fourth</li></ol>',
+        )
+
+    def test_html_escaping_inline_markdown_and_blockquote(self):
+        md = (
+            "> A **bold** quote with <script>alert(1)</script>\n"
+            "\n"
+            "- Item with *italic* and `code`\n"
+        )
+        out = markdown_to_html(md)
+        self.assertIn("<blockquote><p>A <strong>bold</strong> quote with &lt;script&gt;alert(1)&lt;/script&gt;</p></blockquote>", out)
+        self.assertIn("<ul><li>Item with <em>italic</em> and <code>code</code></li></ul>", out)
+
 
 if __name__ == "__main__":
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestRulesDataIntegrity)
+    loader = unittest.defaultTestLoader
+    suite = unittest.TestSuite(
+        [
+            loader.loadTestsFromTestCase(TestRulesDataIntegrity),
+            loader.loadTestsFromTestCase(TestMarkdownToHtmlNestedLists),
+        ]
+    )
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
     sys.exit(0 if result.wasSuccessful() else 1)

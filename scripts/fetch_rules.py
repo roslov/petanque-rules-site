@@ -107,14 +107,25 @@ def render_inline_html(text: str) -> str:
     return escaped
 
 
+def _leading_indent(line: str) -> int:
+    """Return leading indentation width in spaces (expanding tabs to 4 spaces)."""
+    expanded = line.expandtabs(4)
+    return len(expanded) - len(expanded.lstrip(" "))
+
+
 def markdown_to_html(md_text: str) -> str:
-    """Convert article markdown body into clean, sanitized HTML."""
+    """Convert article markdown body into clean, sanitized HTML with nested list support."""
     lines = md_text.splitlines()
     blocks: list[str] = []
     para_lines: list[str] = []
-    list_type: str | None = None
-    list_items: list[str] = []
     quote_lines: list[str] = []
+    # Stack of open lists: each entry is {"type": "ul"|"ol", "indent": int, "start": int, "items": list[dict]}
+    # Each item is {"text": str, "blocks": list[str], "cont_para": list[str]}
+    list_stack: list[dict[str, Any]] = []
+    pending_blank = False
+
+    ul_re = re.compile(r"^(\s*)[-*+]\s+(.+)$")
+    ol_re = re.compile(r"^(\s*)(\d+)[.)]\s+(.+)$")
 
     def flush_para() -> None:
         if para_lines:
@@ -122,70 +133,137 @@ def markdown_to_html(md_text: str) -> str:
             blocks.append(f"<p>{render_inline_html(joined)}</p>")
             para_lines.clear()
 
-    def flush_list() -> None:
-        nonlocal list_type
-        if list_items and list_type:
-            items_html = "".join(f"<li>{render_inline_html(item)}</li>" for item in list_items)
-            blocks.append(f"<{list_type}>{items_html}</{list_type}>")
-            list_items.clear()
-            list_type = None
-
     def flush_quote() -> None:
         if quote_lines:
             joined = " ".join(l.strip() for l in quote_lines)
             blocks.append(f"<blockquote><p>{render_inline_html(joined)}</p></blockquote>")
             quote_lines.clear()
 
-    for raw_line in lines:
+    def flush_item_cont_para(item: dict[str, Any]) -> None:
+        if item["cont_para"]:
+            joined = " ".join(item["cont_para"])
+            item["blocks"].append(f"<p>{render_inline_html(joined)}</p>")
+            item["cont_para"].clear()
+
+    def render_list(lst: dict[str, Any]) -> str:
+        rendered_items: list[str] = []
+        for item in lst["items"]:
+            flush_item_cont_para(item)
+            inner = render_inline_html(item["text"])
+            if item["blocks"]:
+                inner += "".join(item["blocks"])
+            rendered_items.append(f"<li>{inner}</li>")
+        tag = lst["type"]
+        if tag == "ol" and lst["start"] > 1:
+            return f'<ol start="{lst["start"]}">{"".join(rendered_items)}</ol>'
+        return f"<{tag}>{''.join(rendered_items)}</{tag}>"
+
+    def pop_list() -> None:
+        lst = list_stack.pop()
+        rendered = render_list(lst)
+        if list_stack and list_stack[-1]["items"]:
+            parent_item = list_stack[-1]["items"][-1]
+            flush_item_cont_para(parent_item)
+            parent_item["blocks"].append(rendered)
+        else:
+            blocks.append(rendered)
+
+    def flush_all_lists() -> None:
+        nonlocal pending_blank
+        while list_stack:
+            pop_list()
+        pending_blank = False
+
+    def next_non_blank_line(start_idx: int) -> str | None:
+        for j in range(start_idx, len(lines)):
+            if lines[j].strip():
+                return lines[j].rstrip()
+        return None
+
+    for idx, raw_line in enumerate(lines):
         line = raw_line.rstrip()
         stripped = line.strip()
 
         if not stripped:
             flush_para()
-            flush_list()
             flush_quote()
+            if list_stack:
+                nxt = next_non_blank_line(idx + 1)
+                if nxt is not None:
+                    nxt_indent = _leading_indent(nxt)
+                    nxt_is_list = bool(ul_re.match(nxt) or ol_re.match(nxt))
+                    if nxt_is_list and nxt_indent >= list_stack[0]["indent"]:
+                        pending_blank = True
+                        continue
+                    if not nxt_is_list and not nxt.lstrip().startswith(">") and nxt_indent > list_stack[0]["indent"]:
+                        pending_blank = True
+                        continue
+                flush_all_lists()
             continue
 
         # Blockquote
         if stripped.startswith(">"):
             flush_para()
-            flush_list()
+            flush_all_lists()
             quote_lines.append(stripped.lstrip(">").strip())
             continue
 
-        # Unordered list item
-        ul_match = re.match(r"^\s*[-*+]\s+(.+)$", line)
-        if ul_match:
+        # Unordered or ordered list item
+        ul_match = ul_re.match(line)
+        ol_match = ol_re.match(line) if not ul_match else None
+        if ul_match or ol_match:
             flush_para()
             flush_quote()
-            if list_type != "ul":
-                flush_list()
-                list_type = "ul"
-            list_items.append(ul_match.group(1).strip())
+            indent = _leading_indent(line)
+            if ul_match:
+                item_type = "ul"
+                item_start = 1
+                item_text = ul_match.group(2).strip()
+            else:
+                assert ol_match is not None
+                item_type = "ol"
+                item_start = int(ol_match.group(2))
+                item_text = ol_match.group(3).strip()
+
+            # Close any lists deeper than current indent
+            while list_stack and indent < list_stack[-1]["indent"]:
+                pop_list()
+
+            if list_stack and indent == list_stack[-1]["indent"]:
+                if list_stack[-1]["type"] != item_type:
+                    pop_list()
+                    list_stack.append({"type": item_type, "indent": indent, "start": item_start, "items": []})
+            elif not list_stack or indent > list_stack[-1]["indent"]:
+                list_stack.append({"type": item_type, "indent": indent, "start": item_start, "items": []})
+
+            list_stack[-1]["items"].append({"text": item_text, "blocks": [], "cont_para": []})
+            pending_blank = False
             continue
 
-        # Ordered list item
-        ol_match = re.match(r"^\s*\d+[.)]\s+(.+)$", line)
-        if ol_match:
-            flush_para()
-            flush_quote()
-            if list_type != "ol":
-                flush_list()
-                list_type = "ol"
-            list_items.append(ol_match.group(1).strip())
-            continue
+        # Continuation line or continuation paragraph for an open list item
+        if list_stack:
+            indent = _leading_indent(line)
+            if indent > list_stack[0]["indent"]:
+                # Pop any deeper sub-lists if this continuation belongs to an outer list item
+                while len(list_stack) > 1 and indent <= list_stack[-1]["indent"]:
+                    pop_list()
+                current_item = list_stack[-1]["items"][-1]
+                if pending_blank:
+                    flush_item_cont_para(current_item)
+                    current_item["cont_para"].append(stripped)
+                    pending_blank = False
+                elif current_item["cont_para"]:
+                    current_item["cont_para"].append(stripped)
+                else:
+                    current_item["text"] += " " + stripped
+                continue
+            flush_all_lists()
 
-        # Continuation line for an open list item
-        if list_type and list_items and (line.startswith("  ") or line.startswith("\t")):
-            list_items[-1] += " " + stripped
-            continue
-
-        flush_list()
         flush_quote()
         para_lines.append(stripped)
 
     flush_para()
-    flush_list()
+    flush_all_lists()
     flush_quote()
     return "\n".join(blocks)
 
