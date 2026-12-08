@@ -26,9 +26,7 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [
-      "TICKET-009"
-    ],
+    "in-progress": [],
     "qa": [],
     "done": [
       "TICKET-001",
@@ -38,7 +36,8 @@
       "TICKET-005",
       "TICKET-006",
       "TICKET-007",
-      "TICKET-008"
+      "TICKET-008",
+      "TICKET-009"
     ]
   },
   "tickets": {
@@ -139,14 +138,14 @@
     },
     "TICKET-009": {
       "title": "Add standard Python cache ignore patterns to .gitignore",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P2",
       "depends_on": [],
       "assigned_to": "dev-gitignore",
       "branch": "ticket/TICKET-009-python-gitignore",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-009.md"
+      "path": ".agents/tickets/done/TICKET-009.md"
     }
   }
 }

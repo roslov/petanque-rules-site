@@ -1,7 +1,7 @@
 ---
 id: TICKET-009
 title: "Add standard Python cache ignore patterns to .gitignore"
-status: in-progress
+status: done
 priority: P2
 depends_on: []
 assigned_to: dev-gitignore
@@ -10,7 +10,7 @@ retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-08T00:32:14Z"
-updated_at: "2026-12-08T00:33:00Z"
+updated_at: "2026-12-08T00:35:00Z"
 ---
 
 # [TICKET-009] Add standard Python cache ignore patterns to .gitignore
@@ -65,3 +65,6 @@ As a result, `git status --short` reports untracked Python cache directories (`?
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-08T00:32:14Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-08T00:33:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated `TICKET-009` (no blockers/dependencies); moved to `in-progress/` for `dev-gitignore` on `ticket/TICKET-009-python-gitignore`. |
+| 2026-12-08T00:33:54Z | `dev-engineer -> qa-verifier` | `READY_FOR_QA` | 0 | Implemented Python cache ignore patterns in `.gitignore` on `ticket/TICKET-009-python-gitignore` (`f11e050`). |
+| 2026-12-08T00:34:32Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | All ACs (AC-1..AC-4) and test/lint checks passed. |
+| 2026-12-08T00:35:00Z | `pm-manager -> human` | `DONE` | 0 | Merged `ticket/TICKET-009-python-gitignore` locally into `main`, moved ticket to `done/`, updated `board.json`. |
