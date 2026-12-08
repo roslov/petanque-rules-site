@@ -79,6 +79,52 @@ test('styles/main.css has balanced braces, :root tokens, responsive and print me
   assert.match(mainCss, /@media\s+print\b/i, 'Expected @media print rules');
 });
 
+test('styles/main.css suppresses native search cancel controls on .search-input', () => {
+  assert.match(
+    mainCss,
+    /\.search-input::-webkit-search-cancel-button/,
+    'Expected ::-webkit-search-cancel-button suppression on .search-input'
+  );
+  assert.match(
+    mainCss,
+    /\.search-input::-webkit-search-decoration/,
+    'Expected ::-webkit-search-decoration suppression on .search-input'
+  );
+  assert.match(
+    mainCss,
+    /\.search-input::-ms-clear/,
+    'Expected ::-ms-clear suppression on .search-input'
+  );
+});
+
+test('styles/main.css defines nested list styling rules under .article-body', () => {
+  assert.match(
+    mainCss,
+    /\.article-body\s+li\s*>\s*ul/,
+    'Expected nested .article-body li > ul rule'
+  );
+  assert.match(
+    mainCss,
+    /\.article-body\s+li\s*>\s*ol/,
+    'Expected nested .article-body li > ol rule'
+  );
+  assert.match(
+    mainCss,
+    /\.article-body\s+li\s*>\s*p/,
+    'Expected .article-body li > p spacing rule'
+  );
+  assert.match(
+    mainCss,
+    /list-style-type\s*:\s*circle\s*;/,
+    'Expected nested circle list marker style'
+  );
+  assert.match(
+    mainCss,
+    /list-style-type\s*:\s*square\s*;/,
+    'Expected deeply nested square list marker style'
+  );
+});
+
 test('normalizeCompareLangs handles 2- and 3-language normalization and fallbacks', () => {
   assert.deepEqual(app.normalizeCompareLangs(['en', 'fr'], 'uk'), ['en', 'fr']);
   assert.deepEqual(app.normalizeCompareLangs('uk,en,fr', 'uk'), ['uk', 'en', 'fr']);
