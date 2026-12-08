@@ -1,7 +1,7 @@
 ---
 id: TICKET-005
 title: "Fix nested list Markdown-to-HTML rendering and regenerate rules data"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
 assigned_to: dev-nested-lists-parser
@@ -10,7 +10,7 @@ retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-08T00:15:00Z"
-updated_at: "2026-12-08T00:15:30Z"
+updated_at: "2026-12-08T00:18:30Z"
 ---
 
 # [TICKET-005] Fix nested list Markdown-to-HTML rendering and regenerate rules data
@@ -63,3 +63,6 @@ Regenerated `data/rules.json` and `data/rules-data.js` must accurately preserve 
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-08T00:15:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-08T00:15:30Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated DAG & exclusive file ownership; moved to `in-progress/` for `dev-nested-lists-parser` on `ticket/TICKET-005-nested-lists-parser`. |
+| 2026-12-08T00:17:44Z | `dev-engineer -> qa-verifier` | `READY_FOR_QA` | 0 | Implemented indentation-aware nested list parser, regenerated rules data, and added unit/data tests (`4806eb9`). |
+| 2026-12-08T00:18:07Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | All ACs and offline verification commands passed (11/11 Python tests). |
+| 2026-12-08T00:18:30Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-005-nested-lists-parser` into `main` and moved ticket to `done/`. |
