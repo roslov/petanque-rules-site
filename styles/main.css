@@ -383,6 +383,22 @@ input {
   box-shadow: 0 0 0 3px rgba(184, 74, 39, 0.14);
 }
 
+.search-input::-webkit-search-decoration,
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-results-button,
+.search-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.search-input::-ms-clear,
+.search-input::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 .search-clear {
   position: absolute;
   right: 0.35rem;
@@ -710,8 +726,61 @@ input {
   padding-left: 1.4rem;
 }
 
+.article-body ul {
+  list-style-type: disc;
+}
+
+.article-body ul:last-child,
+.article-body ol:last-child {
+  margin-bottom: 0;
+}
+
 .article-body li {
   margin-bottom: 0.45rem;
+}
+
+.article-body li:last-child {
+  margin-bottom: 0;
+}
+
+.article-body li > p {
+  margin: 0 0 0.45rem;
+}
+
+.article-body li > p:last-child {
+  margin-bottom: 0;
+}
+
+.article-body li > ul,
+.article-body li > ol {
+  margin: 0.4rem 0 0.25rem;
+  padding-left: 1.35rem;
+}
+
+.article-body li > ul {
+  list-style-type: circle;
+}
+
+.article-body li > ul ul {
+  list-style-type: square;
+}
+
+.article-body li > ol {
+  list-style-type: lower-alpha;
+}
+
+.article-body li > ol ol {
+  list-style-type: lower-roman;
+}
+
+.article-body li > ul li,
+.article-body li > ol li {
+  margin-bottom: 0.3rem;
+}
+
+.article-body li > ul li:last-child,
+.article-body li > ol li:last-child {
+  margin-bottom: 0;
 }
 
 .article-body strong {
@@ -805,6 +874,16 @@ mark {
 .compare-card .article-body {
   font-size: 0.95rem;
   line-height: 1.65;
+}
+
+.compare-card .article-body ul,
+.compare-card .article-body ol {
+  padding-left: 1.25rem;
+}
+
+.compare-card .article-body li > ul,
+.compare-card .article-body li > ol {
+  padding-left: 1.15rem;
 }
 
 /* ==========================================================================
