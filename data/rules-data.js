@@ -15,8 +15,8 @@
       "en": "Official rules for the sport of pétanque",
       "fr": "Reglement officiel pour le sport de petanque"
     },
-    "articleCount": 45,
-    "sectionCount": 6
+    "articleCount": 46,
+    "sectionCount": 7
   },
   "sections": [
     {
@@ -128,6 +128,18 @@
         "article-41",
         "article-42",
         "article-43"
+      ]
+    },
+    {
+      "id": "section-7",
+      "order": 7,
+      "titles": {
+        "uk": "Джерела",
+        "en": "Sources",
+        "fr": "Sources"
+      },
+      "articleIds": [
+        "sources"
       ]
     }
   ],
@@ -1196,20 +1208,44 @@
       "uk": {
         "heading": "Стаття 43. Управління ігровим часом",
         "title": "Управління ігровим часом",
-        "html": "<p>За ініціативою федерації або організаторів змагань і за умови схвалення останніми може бути ухвалено рішення дозволити кожній команді брати двохвилинний тайм-аут із зазначенням етапу змагань, на якому ця можливість діятиме.</p>\n<p>Така можливість, вочевидь, недоступна під час ігор з обмеженням часу. Запит має подати судді тренер команди з попередженням тренера суперників до завершення гейму, під час якого планується взяти тайм-аут.</p>\n<p>Лише суддя має право надавати тайм-аут, контролювати його тривалість і подавати сигнал про завершення.</p>\n<p>---</p>\n<p><em>Правила затверджені та ратифіковані FIPJP, набирають чинності з 1 січня 2027 року.</em></p>\n<p>Джерела:</p>\n<ul><li>https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf</li><li>https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf</li></ul>",
-        "text": "За ініціативою федерації або організаторів змагань і за умови схвалення останніми може бути ухвалено рішення дозволити кожній команді брати двохвилинний тайм-аут із зазначенням етапу змагань, на якому ця можливість діятиме.\nТака можливість, вочевидь, недоступна під час ігор з обмеженням часу. Запит має подати судді тренер команди з попередженням тренера суперників до завершення гейму, під час якого планується взяти тайм-аут.\nЛише суддя має право надавати тайм-аут, контролювати його тривалість і подавати сигнал про завершення.\n---\nПравила затверджені та ратифіковані FIPJP, набирають чинності з 1 січня 2027 року.\nДжерела:\nhttps://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf\nhttps://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf"
+        "html": "<p>За ініціативою федерації або організаторів змагань і за умови схвалення останніми може бути ухвалено рішення дозволити кожній команді брати двохвилинний тайм-аут із зазначенням етапу змагань, на якому ця можливість діятиме.</p>\n<p>Така можливість, вочевидь, недоступна під час ігор з обмеженням часу. Запит має подати судді тренер команди з попередженням тренера суперників до завершення гейму, під час якого планується взяти тайм-аут.</p>\n<p>Лише суддя має право надавати тайм-аут, контролювати його тривалість і подавати сигнал про завершення.</p>",
+        "text": "За ініціативою федерації або організаторів змагань і за умови схвалення останніми може бути ухвалено рішення дозволити кожній команді брати двохвилинний тайм-аут із зазначенням етапу змагань, на якому ця можливість діятиме.\nТака можливість, вочевидь, недоступна під час ігор з обмеженням часу. Запит має подати судді тренер команди з попередженням тренера суперників до завершення гейму, під час якого планується взяти тайм-аут.\nЛише суддя має право надавати тайм-аут, контролювати його тривалість і подавати сигнал про завершення."
       },
       "en": {
         "heading": "Article 43. Management of playing time",
         "title": "Management of playing time",
-        "html": "<p>At the initiative of a federation or the organisers of a competition, and subject to the approval of the latter, it may be decided to allow each team to request a two minutes time-out, specifying at which stage of the competition this option will be available.</p>\n<p>This option shall obviously not be available during games played under time limits. The request must be made by a team’s coach to the umpire, with the opposing coach being informed, before the end of the end during which the time-out is to be taken.</p>\n<p>Only the umpire shall be authorised to grant the time-out, monitor its duration and signal its end.</p>\n<p>---</p>\n<p><em>Rules approved and ratified by the FIPJP, to come into force on 1 January 2027.</em></p>\n<p>Source: https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf</p>",
-        "text": "At the initiative of a federation or the organisers of a competition, and subject to the approval of the latter, it may be decided to allow each team to request a two minutes time-out, specifying at which stage of the competition this option will be available.\nThis option shall obviously not be available during games played under time limits. The request must be made by a team’s coach to the umpire, with the opposing coach being informed, before the end of the end during which the time-out is to be taken.\nOnly the umpire shall be authorised to grant the time-out, monitor its duration and signal its end.\n---\nRules approved and ratified by the FIPJP, to come into force on 1 January 2027.\nSource: https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf"
+        "html": "<p>At the initiative of a federation or the organisers of a competition, and subject to the approval of the latter, it may be decided to allow each team to request a two minutes time-out, specifying at which stage of the competition this option will be available.</p>\n<p>This option shall obviously not be available during games played under time limits. The request must be made by a team’s coach to the umpire, with the opposing coach being informed, before the end of the end during which the time-out is to be taken.</p>\n<p>Only the umpire shall be authorised to grant the time-out, monitor its duration and signal its end.</p>",
+        "text": "At the initiative of a federation or the organisers of a competition, and subject to the approval of the latter, it may be decided to allow each team to request a two minutes time-out, specifying at which stage of the competition this option will be available.\nThis option shall obviously not be available during games played under time limits. The request must be made by a team’s coach to the umpire, with the opposing coach being informed, before the end of the end during which the time-out is to be taken.\nOnly the umpire shall be authorised to grant the time-out, monitor its duration and signal its end."
       },
       "fr": {
         "heading": "Article 43. Gestion du temps de jeu.",
         "title": "Gestion du temps de jeu",
-        "html": "<p>A l’initiative d’une fédération ou des responsables de l’organisation d’une compétition, mais avec l’accord de cette dernière, il pourra être décidé de donner la possibilité à chaque équipe de demander un temps mort de 2 minutes, en précisant à quel niveau de la compétition cela sera possible.</p>\n<p>Cette possibilité ne sera évidemment pas donnée lors des parties se déroulant en temps limité et elle devra être formulée par le coach d’une équipe à l’arbitre, en informant le coach adverse, avant la fin de la mène où ce temps mort sera demandé.</p>\n<p>Seul l’arbitre sera habilité à accorder ce temps mort, à contrôler sa durée et à en indiquer la fin.</p>\n<p>---</p>\n<p><em>Règlement approuvé et validé par le Congrès de la FIPJP lors du Championnat du Monde seniors à Khon-Kaen en Thaïlande, le 21 novembre 2026.</em></p>\n<p><em>Applicable dès le 1er janvier 2027</em></p>\n<p>Source: https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf</p>",
-        "text": "A l’initiative d’une fédération ou des responsables de l’organisation d’une compétition, mais avec l’accord de cette dernière, il pourra être décidé de donner la possibilité à chaque équipe de demander un temps mort de 2 minutes, en précisant à quel niveau de la compétition cela sera possible.\nCette possibilité ne sera évidemment pas donnée lors des parties se déroulant en temps limité et elle devra être formulée par le coach d’une équipe à l’arbitre, en informant le coach adverse, avant la fin de la mène où ce temps mort sera demandé.\nSeul l’arbitre sera habilité à accorder ce temps mort, à contrôler sa durée et à en indiquer la fin.\n---\nRèglement approuvé et validé par le Congrès de la FIPJP lors du Championnat du Monde seniors à Khon-Kaen en Thaïlande, le 21 novembre 2026.\nApplicable dès le 1er janvier 2027\nSource: https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf"
+        "html": "<p>A l’initiative d’une fédération ou des responsables de l’organisation d’une compétition, mais avec l’accord de cette dernière, il pourra être décidé de donner la possibilité à chaque équipe de demander un temps mort de 2 minutes, en précisant à quel niveau de la compétition cela sera possible.</p>\n<p>Cette possibilité ne sera évidemment pas donnée lors des parties se déroulant en temps limité et elle devra être formulée par le coach d’une équipe à l’arbitre, en informant le coach adverse, avant la fin de la mène où ce temps mort sera demandé.</p>\n<p>Seul l’arbitre sera habilité à accorder ce temps mort, à contrôler sa durée et à en indiquer la fin.</p>",
+        "text": "A l’initiative d’une fédération ou des responsables de l’organisation d’une compétition, mais avec l’accord de cette dernière, il pourra être décidé de donner la possibilité à chaque équipe de demander un temps mort de 2 minutes, en précisant à quel niveau de la compétition cela sera possible.\nCette possibilité ne sera évidemment pas donnée lors des parties se déroulant en temps limité et elle devra être formulée par le coach d’une équipe à l’arbitre, en informant le coach adverse, avant la fin de la mène où ce temps mort sera demandé.\nSeul l’arbitre sera habilité à accorder ce temps mort, à contrôler sa durée et à en indiquer la fin."
+      }
+    },
+    {
+      "id": "sources",
+      "number": "§",
+      "sectionId": "section-7",
+      "order": 46,
+      "uk": {
+        "heading": "Джерела",
+        "title": "Джерела та затвердження правил",
+        "html": "<p><em>Правила затверджені та ратифіковані FIPJP, набирають чинності з 1 січня 2027 року.</em></p>\n<p>Джерела:</p>\n<ul><li><a href=\"https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf</a></li><li><a href=\"https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf</a></li></ul>",
+        "text": "Правила затверджені та ратифіковані FIPJP, набирають чинності з 1 січня 2027 року.\nДжерела:\nhttps://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf\nhttps://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf"
+      },
+      "en": {
+        "heading": "Sources",
+        "title": "Sources & Ratification",
+        "html": "<p><em>Rules approved and ratified by the FIPJP, to come into force on 1 January 2027.</em></p>\n<p>Source: <a href=\"https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf</a></p>",
+        "text": "Rules approved and ratified by the FIPJP, to come into force on 1 January 2027.\nSource: https://fipjp.org/images/reglemts-rules2027/FIPJP_Rules_sport_petanque2027.pdf"
+      },
+      "fr": {
+        "heading": "Sources",
+        "title": "Sources et validation",
+        "html": "<p><em>Règlement approuvé et validé par le Congrès de la FIPJP lors du Championnat du Monde seniors à Khon-Kaen en Thaïlande, le 21 novembre 2026.</em></p>\n<p><em>Applicable dès le 1er janvier 2027</em></p>\n<p>Source: <a href=\"https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf</a></p>",
+        "text": "Règlement approuvé et validé par le Congrès de la FIPJP lors du Championnat du Monde seniors à Khon-Kaen en Thaïlande, le 21 novembre 2026.\nApplicable dès le 1er janvier 2027\nSource: https://fipjp.org/images/reglemts-rules2027/ReglementOfficielPetanqueFIPJP-fr.pdf"
       }
     }
   ]

@@ -13,20 +13,21 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from scripts.fetch_rules import markdown_to_html
+from scripts.fetch_rules import markdown_to_html, parse_document, render_inline_html
 RULES_JSON_PATH = os.path.join(REPO_ROOT, "data", "rules.json")
 RULES_DATA_JS_PATH = os.path.join(REPO_ROOT, "data", "rules-data.js")
 UI_STRINGS_JS_PATH = os.path.join(REPO_ROOT, "data", "ui-strings.js")
 
 EXPECTED_LANGUAGES = ["uk", "en", "fr"]
-EXPECTED_SECTION_COUNT = 6
+EXPECTED_SECTION_COUNT = 7
 EXPECTED_ARTICLE_IDS = (
     ["article-1", "article-2", "article-2a"]
     + [f"article-{i}" for i in range(3, 21)]
     + ["article-20a"]
     + [f"article-{i}" for i in range(21, 44)]
+    + ["sources"]
 )
-EXPECTED_ARTICLE_COUNT = 45
+EXPECTED_ARTICLE_COUNT = 46
 
 
 class TestRulesDataIntegrity(unittest.TestCase):
@@ -93,7 +94,7 @@ class TestRulesDataIntegrity(unittest.TestCase):
         self.assertEqual(
             seen_in_sections,
             EXPECTED_ARTICLE_IDS,
-            "Section articleIds do not cover all 45 articles in expected order",
+            "Section articleIds do not cover all 46 entries in expected order",
         )
 
     def test_articles_multilingual_parity_and_sanitization(self):
@@ -245,6 +246,39 @@ process.stdout.write(JSON.stringify(out));
                         f"Expected nested <ul>/<ol> inside <li> in {aid}.{lang}",
                     )
 
+    def test_article_43_has_no_sources_separator_or_urls(self):
+        a43 = next((a for a in self.data["articles"] if a["id"] == "article-43"), None)
+        self.assertIsNotNone(a43, "Missing article-43")
+        for lang in EXPECTED_LANGUAGES:
+            html_str = a43[lang]["html"]
+            self.assertNotIn("<p>---</p>", html_str, f"article-43.{lang} still contains <p>---</p>")
+            self.assertNotIn("fipjp.org", html_str, f"article-43.{lang} still contains fipjp.org URL")
+
+    def test_sources_section_and_clickable_links(self):
+        sec7 = self.data["sections"][-1]
+        self.assertEqual(sec7["id"], "section-7")
+        self.assertEqual(sec7["order"], 7)
+        self.assertEqual(sec7["titles"], {"uk": "Джерела", "en": "Sources", "fr": "Sources"})
+        self.assertEqual(sec7["articleIds"], ["sources"])
+
+        sources = self.data["articles"][-1]
+        self.assertEqual(sources["id"], "sources")
+        self.assertEqual(sources["number"], "§")
+        self.assertEqual(sources["sectionId"], "section-7")
+        self.assertEqual(sources["order"], 46)
+
+        link_re = re.compile(
+            r'<a href="https://fipjp\.org/[^"]+" target="_blank" rel="noopener noreferrer">https://fipjp\.org/[^<]+</a>'
+        )
+        for lang in EXPECTED_LANGUAGES:
+            html_str = sources[lang]["html"]
+            self.assertRegex(
+                html_str,
+                link_re,
+                f"sources.{lang}.html missing clickable FIPJP link",
+            )
+            self.assertNotIn("<p>---</p>", html_str)
+
 
 class TestMarkdownToHtmlNestedLists(unittest.TestCase):
     def test_ul_nested_inside_ol_preserves_ol_continuity(self):
@@ -332,12 +366,62 @@ class TestMarkdownToHtmlNestedLists(unittest.TestCase):
         self.assertIn("<ul><li>Item with <em>italic</em> and <code>code</code></li></ul>", out)
 
 
+class TestLinkifyAndSourcesExtraction(unittest.TestCase):
+    def test_bare_https_and_http_urls_are_linkified(self):
+        out = render_inline_html("See https://fipjp.org/rules.pdf and http://example.org/info")
+        self.assertEqual(
+            out,
+            'See <a href="https://fipjp.org/rules.pdf" target="_blank" rel="noopener noreferrer">https://fipjp.org/rules.pdf</a> '
+            'and <a href="http://example.org/info" target="_blank" rel="noopener noreferrer">http://example.org/info</a>',
+        )
+
+    def test_trailing_punctuation_stays_outside_anchor(self):
+        out = render_inline_html("Source: (https://fipjp.org/rules.pdf).")
+        self.assertEqual(
+            out,
+            'Source: (<a href="https://fipjp.org/rules.pdf" target="_blank" rel="noopener noreferrer">https://fipjp.org/rules.pdf</a>).',
+        )
+
+    def test_existing_markdown_links_are_not_double_wrapped(self):
+        out = render_inline_html("Read [FIPJP](https://fipjp.org/rules.pdf) or [https://fipjp.org](https://fipjp.org).")
+        self.assertEqual(
+            out,
+            'Read <a href="https://fipjp.org/rules.pdf" target="_blank" rel="noopener noreferrer">FIPJP</a> '
+            'or <a href="https://fipjp.org" target="_blank" rel="noopener noreferrer">https://fipjp.org</a>.',
+        )
+
+    def test_parse_document_extracts_trailing_sources_section(self):
+        md = (
+            "# Title\n\n"
+            "## Section One\n\n"
+            "### Article 43. Time-out\n\n"
+            "Only the umpire may grant a time-out.\n\n"
+            "---\n\n"
+            "*Ratified by FIPJP.*\n\n"
+            "Source: https://fipjp.org/rules.pdf\n"
+        )
+        parsed = parse_document(md, lang="en")
+        self.assertEqual(len(parsed["sections"]), 2)
+        self.assertEqual(parsed["sections"][1]["title"], "Sources")
+        self.assertEqual(parsed["sections"][1]["articleIds"], ["sources"])
+        self.assertEqual(len(parsed["articles"]), 2)
+        self.assertNotIn("---", parsed["articles"][0]["html"])
+        self.assertNotIn("fipjp.org", parsed["articles"][0]["html"])
+        self.assertEqual(parsed["articles"][1]["id"], "sources")
+        self.assertEqual(parsed["articles"][1]["number"], "§")
+        self.assertIn(
+            '<a href="https://fipjp.org/rules.pdf" target="_blank" rel="noopener noreferrer">https://fipjp.org/rules.pdf</a>',
+            parsed["articles"][1]["html"],
+        )
+
+
 if __name__ == "__main__":
     loader = unittest.defaultTestLoader
     suite = unittest.TestSuite(
         [
             loader.loadTestsFromTestCase(TestRulesDataIntegrity),
             loader.loadTestsFromTestCase(TestMarkdownToHtmlNestedLists),
+            loader.loadTestsFromTestCase(TestLinkifyAndSourcesExtraction),
         ]
     )
     runner = unittest.TextTestRunner(verbosity=2)
