@@ -26,7 +26,9 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [],
+    "in-progress": [
+      "TICKET-010"
+    ],
     "qa": [],
     "done": [
       "TICKET-001",
@@ -146,6 +148,17 @@
       "retry_count": 0,
       "max_retries": 2,
       "path": ".agents/tickets/done/TICKET-009.md"
+    },
+    "TICKET-010": {
+      "title": "Deduplicate article titles in reader and compare views",
+      "status": "in-progress",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-article-eyebrow",
+      "branch": "ticket/TICKET-010-deduplicate-article-titles",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/in-progress/TICKET-010.md"
     }
   }
 }
