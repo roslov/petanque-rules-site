@@ -955,6 +955,12 @@ mark {
   color: var(--text-secondary);
 }
 
+.footer-developer {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */

@@ -12,6 +12,7 @@ const require = createRequire(import.meta.url);
 
 const app = require(path.join(REPO_ROOT, 'js', 'app.js'));
 const rulesData = require(path.join(REPO_ROOT, 'data', 'rules-data.js'));
+const uiStrings = require(path.join(REPO_ROOT, 'data', 'ui-strings.js'));
 
 const indexHtml = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
 const mainCss = fs.readFileSync(path.join(REPO_ROOT, 'styles', 'main.css'), 'utf8');
@@ -242,4 +243,28 @@ test('getAdjacentArticleIds handles boundaries and unknown article IDs', () => {
     prev: null,
     next: null
   });
+});
+
+test('localized developer attribution is defined in ui-strings, wired in index.html, and styled in styles/main.css', () => {
+  assert.equal(uiStrings.uk.developerAttribution, 'Розробив Олександр Рослов');
+  assert.equal(uiStrings.en.developerAttribution, 'Developed by Oleksandr Roslov');
+  assert.equal(uiStrings.fr.developerAttribution, 'Développé par Oleksandr Roslov');
+
+  const ukKeys = Object.keys(uiStrings.uk).sort();
+  assert.deepEqual(Object.keys(uiStrings.en).sort(), ukKeys);
+  assert.deepEqual(Object.keys(uiStrings.fr).sort(), ukKeys);
+
+  const footerMatch = indexHtml.match(/<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>([\s\S]*?)<\/footer>/i);
+  assert.ok(footerMatch, 'Expected <footer class="site-footer"> in index.html');
+  assert.match(
+    footerMatch[1],
+    /data-i18n=["']developerAttribution["']/,
+    'Expected data-i18n="developerAttribution" inside .site-footer'
+  );
+
+  assert.match(
+    mainCss,
+    /\.footer-developer\s*\{/,
+    'Expected .footer-developer styling rule in styles/main.css'
+  );
 });
