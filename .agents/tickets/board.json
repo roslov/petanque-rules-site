@@ -26,7 +26,10 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [],
+    "in-progress": [
+      "TICKET-005",
+      "TICKET-006"
+    ],
     "qa": [],
     "done": [
       "TICKET-001",
@@ -86,6 +89,28 @@
       "retry_count": 0,
       "max_retries": 2,
       "path": ".agents/tickets/done/TICKET-004.md"
+    },
+    "TICKET-005": {
+      "title": "Fix nested list Markdown-to-HTML rendering and regenerate rules data",
+      "status": "in-progress",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-nested-lists-parser",
+      "branch": "ticket/TICKET-005-nested-lists-parser",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/in-progress/TICKET-005.md"
+    },
+    "TICKET-006": {
+      "title": "Fix duplicated search clear icon and add nested list CSS styling",
+      "status": "in-progress",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-css-search-nested-lists",
+      "branch": "ticket/TICKET-006-css-search-nested-lists",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/in-progress/TICKET-006.md"
     }
   }
 }
