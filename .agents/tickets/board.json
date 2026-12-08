@@ -26,9 +26,7 @@
   },
   "columns": {
     "backlog": [],
-    "in-progress": [
-      "TICKET-011"
-    ],
+    "in-progress": [],
     "qa": [],
     "done": [
       "TICKET-001",
@@ -40,7 +38,8 @@
       "TICKET-007",
       "TICKET-008",
       "TICKET-009",
-      "TICKET-010"
+      "TICKET-010",
+      "TICKET-011"
     ]
   },
   "tickets": {
@@ -163,14 +162,14 @@
     },
     "TICKET-011": {
       "title": "Sync improved Ukrainian rules translation from upstream commit 943092b",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
       "assigned_to": "dev-uk-rules-sync",
       "branch": "ticket/TICKET-011-uk-rules-sync",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-011.md"
+      "path": ".agents/tickets/done/TICKET-011.md"
     }
   }
 }
