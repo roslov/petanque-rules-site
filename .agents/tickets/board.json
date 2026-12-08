@@ -27,8 +27,7 @@
   "columns": {
     "backlog": [],
     "in-progress": [
-      "TICKET-007",
-      "TICKET-008"
+      "TICKET-007"
     ],
     "qa": [],
     "done": [
@@ -37,7 +36,8 @@
       "TICKET-003",
       "TICKET-004",
       "TICKET-005",
-      "TICKET-006"
+      "TICKET-006",
+      "TICKET-008"
     ]
   },
   "tickets": {
@@ -127,14 +127,14 @@
     },
     "TICKET-008": {
       "title": "Add localized developer attribution to UI strings, footer, styles, and app tests",
-      "status": "in-progress",
+      "status": "done",
       "priority": "P1",
       "depends_on": [],
-      "assigned_to": "dev-developer-attribution",
+      "assigned_to": "dev-dev-attribution",
       "branch": "ticket/TICKET-008-developer-attribution",
       "retry_count": 0,
       "max_retries": 2,
-      "path": ".agents/tickets/in-progress/TICKET-008.md"
+      "path": ".agents/tickets/done/TICKET-008.md"
     }
   }
 }

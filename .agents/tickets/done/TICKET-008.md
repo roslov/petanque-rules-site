@@ -1,16 +1,16 @@
 ---
 id: TICKET-008
 title: "Add localized developer attribution to UI strings, footer, styles, and app tests"
-status: in-progress
+status: done
 priority: P1
 depends_on: []
-assigned_to: dev-developer-attribution
+assigned_to: dev-dev-attribution
 branch: "ticket/TICKET-008-developer-attribution"
 retry_count: 0
 max_retries: 2
 external_ref: ""
 created_at: "2026-12-08T00:26:00Z"
-updated_at: "2026-12-08T00:27:00Z"
+updated_at: "2026-12-08T00:30:00Z"
 ---
 
 # [TICKET-008] Add localized developer attribution to UI strings, footer, styles, and app tests
@@ -71,3 +71,6 @@ This attribution must be stored in `data/ui-strings.js`, wired into `index.html`
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-08T00:26:00Z | `ba-analyst -> pm-manager` | `SPEC_READY` | 0 | Initial ticket specification created in `backlog/`. |
 | 2026-12-08T00:27:00Z | `pm-manager -> dev-engineer` | `IN_PROGRESS` | 0 | Validated completeness, exclusive ownership, and DAG; moved to `in-progress/` on branch `ticket/TICKET-008-developer-attribution`. |
+| 2026-12-08T00:29:02Z | `dev-engineer -> qa-verifier` | `READY_FOR_QA` | 0 | Implemented on `ticket/TICKET-008-developer-attribution` (`b441430`). |
+| 2026-12-08T00:29:41Z | `qa-verifier -> pm-manager` | `APPROVED` | 0 | All 4 ACs and offline checks verified by `qa-verifier-3`. |
+| 2026-12-08T00:30:00Z | `pm-manager -> done` | `DONE` | 0 | Merged `ticket/TICKET-008-developer-attribution` locally into `main` and moved ticket to `done/`. |
