@@ -170,6 +170,31 @@
     };
   }
 
+  function getArticleEyebrow(content) {
+    if (!content || typeof content.heading !== 'string') {
+      return '';
+    }
+    var heading = content.heading.trim();
+    if (!heading) {
+      return '';
+    }
+    var title = typeof content.title === 'string' ? content.title.trim() : '';
+    if (title) {
+      var normalizedHeading = heading.replace(/\.$/, '');
+      var normalizedTitle = title.replace(/\.$/, '');
+      if (normalizedTitle && normalizedHeading.length > normalizedTitle.length) {
+        var suffixStart = normalizedHeading.length - normalizedTitle.length;
+        if (normalizedHeading.slice(suffixStart) === normalizedTitle) {
+          var prefix = normalizedHeading.slice(0, suffixStart).replace(/[\s.\-–—:]+$/, '');
+          if (prefix) {
+            return prefix;
+          }
+        }
+      }
+    }
+    return heading;
+  }
+
   /* ==========================================================================
      Browser Application
      ========================================================================== */
@@ -480,7 +505,7 @@
                   '<span class="lang-badge lang-badge--' + escapeHtml(lang) + '">' + escapeHtml(lang.toUpperCase()) + '</span>' +
                   '<span class="compare-card-lang">' + escapeHtml(langName) + '</span>' +
                 '</header>' +
-                '<span class="article-eyebrow">' + escapeHtml(content.heading || '') + '</span>' +
+                '<span class="article-eyebrow">' + escapeHtml(getArticleEyebrow(content)) + '</span>' +
                 '<h2 class="compare-card-title">' + escapeHtml(content.title || '') + '</h2>' +
                 '<div class="article-body">' + (content.html || '') + '</div>' +
               '</article>'
@@ -495,7 +520,7 @@
           var activeContent = article[state.lang] || article.en || {};
           els.readerView.setAttribute('lang', state.lang);
           els.readerView.innerHTML =
-            '<span class="article-eyebrow">' + escapeHtml(activeContent.heading || '') + '</span>' +
+            '<span class="article-eyebrow">' + escapeHtml(getArticleEyebrow(activeContent)) + '</span>' +
             '<h1 class="article-title">' + escapeHtml(activeContent.title || '') + '</h1>' +
             '<div class="article-body">' + (activeContent.html || '') + '</div>';
         }
@@ -779,6 +804,7 @@
     buildHash: buildHash,
     filterArticles: filterArticles,
     getAdjacentArticleIds: getAdjacentArticleIds,
+    getArticleEyebrow: getArticleEyebrow,
     normalizeCompareLangs: normalizeCompareLangs
   };
 
