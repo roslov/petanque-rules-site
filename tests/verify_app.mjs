@@ -327,3 +327,45 @@ test('getArticleEyebrow returns expected labels for representative articles, edg
   assert.equal(app.getArticleEyebrow({ heading: '   ', title: 'Test' }), '');
   assert.equal(app.getArticleEyebrow({ heading: 123, title: 'Test' }), '');
 });
+
+test('localized last-updated datetime is defined in ui-strings, wired in index.html, styled in styles/main.css, and formatted properly', () => {
+  assert.equal(uiStrings.uk.lastUpdated, 'Останнє оновлення:');
+  assert.equal(uiStrings.en.lastUpdated, 'Last updated:');
+  assert.equal(uiStrings.fr.lastUpdated, 'Dernière mise à jour :');
+
+  const ukKeys = Object.keys(uiStrings.uk).sort();
+  assert.deepEqual(Object.keys(uiStrings.en).sort(), ukKeys);
+  assert.deepEqual(Object.keys(uiStrings.fr).sort(), ukKeys);
+
+  const footerMatch = indexHtml.match(/<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>([\s\S]*?)<\/footer>/i);
+  assert.ok(footerMatch, 'Expected <footer class="site-footer"> in index.html');
+  assert.match(footerMatch[1], /id=["']footer-updated["']/);
+  assert.match(footerMatch[1], /data-i18n=["']lastUpdated["']/);
+  assert.match(footerMatch[1], /<time\b[^>]*id=["']last-updated-time["']/);
+
+  assert.match(
+    mainCss,
+    /\.footer-updated\s*\{/,
+    'Expected .footer-updated styling rule in styles/main.css'
+  );
+
+  assert.equal(typeof app.formatUpdatedAt, 'function');
+  assert.match(rulesData.meta.updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+
+  const sample = '2026-12-08T13:23:33Z';
+  assert.equal(app.formatUpdatedAt(sample, 'uk', 'UTC'), '8 груд. 2026 р., 13:23');
+  assert.equal(app.formatUpdatedAt(sample, 'en', 'UTC'), 'Dec 8, 2026, 1:23 PM');
+  assert.equal(app.formatUpdatedAt(sample, 'fr', 'UTC'), '8 déc. 2026, 13:23');
+  assert.equal(app.formatUpdatedAt(sample, 'uk', 'Europe/Kyiv'), '8 груд. 2026 р., 15:23');
+  assert.equal(app.formatUpdatedAt(sample, 'invalid', 'UTC'), '8 груд. 2026 р., 13:23');
+  assert.ok(app.formatUpdatedAt(sample, 'en').length > 0);
+  assert.equal(app.formatUpdatedAt(sample, 'en', 'Invalid/Timezone'), sample);
+
+  // Invalid/empty inputs
+  assert.equal(app.formatUpdatedAt(null, 'en'), '');
+  assert.equal(app.formatUpdatedAt(undefined, 'en'), '');
+  assert.equal(app.formatUpdatedAt('', 'en'), '');
+  assert.equal(app.formatUpdatedAt('   ', 'en'), '');
+  assert.equal(app.formatUpdatedAt('not-a-date', 'en'), '');
+  assert.equal(app.formatUpdatedAt(12345, 'en'), '');
+});

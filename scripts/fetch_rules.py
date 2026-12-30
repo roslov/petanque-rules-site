@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -426,7 +427,7 @@ def parse_document(md_text: str, lang: str = "en") -> dict[str, Any]:
     }
 
 
-def build_dataset() -> dict[str, Any]:
+def build_dataset(updated_at: str | None = None) -> dict[str, Any]:
     parsed: dict[str, dict[str, Any]] = {}
     for lang in LANGUAGES:
         raw_md = fetch_markdown(SOURCES[lang])
@@ -477,9 +478,12 @@ def build_dataset() -> dict[str, Any]:
             }
         articles_out.append(entry)
 
+    timestamp = updated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     return {
         "meta": {
             "source": REPO_URL,
+            "updatedAt": timestamp,
             "languages": list(LANGUAGES),
             "titles": {lang: parsed[lang]["title"] for lang in LANGUAGES},
             "articleCount": len(articles_out),

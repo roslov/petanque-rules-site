@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import unittest
+from datetime import datetime
 from html.parser import HTMLParser
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +46,14 @@ class TestRulesDataIntegrity(unittest.TestCase):
         self.assertEqual(meta.get("sectionCount"), EXPECTED_SECTION_COUNT)
         self.assertEqual(meta.get("articleCount"), EXPECTED_ARTICLE_COUNT)
         self.assertIn("roslov/petanque-rules", meta.get("source", ""))
+        updated_at = meta.get("updatedAt")
+        self.assertIsInstance(updated_at, str)
+        self.assertRegex(
+            updated_at,
+            r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$",
+            f"meta.updatedAt must be UTC ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), got {updated_at!r}",
+        )
+        datetime.strptime(updated_at, "%Y-%m-%dT%H:%M:%SZ")
         titles = meta.get("titles", {})
         for lang in EXPECTED_LANGUAGES:
             self.assertIsInstance(titles.get(lang), str)
@@ -149,6 +158,7 @@ const uiStrings = require(process.argv[2]);
 const out = {
   rulesSections: Array.isArray(rulesData.sections) ? rulesData.sections.length : -1,
   rulesArticles: Array.isArray(rulesData.articles) ? rulesData.articles.length : -1,
+  rulesUpdatedAt: rulesData.meta ? rulesData.meta.updatedAt : null,
   uiLangs: Object.keys(uiStrings),
   uiKeysByLang: {},
   uiLangSubkeysByLang: {},
@@ -175,6 +185,7 @@ process.stdout.write(JSON.stringify(out));
 
         self.assertEqual(info["rulesSections"], EXPECTED_SECTION_COUNT)
         self.assertEqual(info["rulesArticles"], EXPECTED_ARTICLE_COUNT)
+        self.assertEqual(info["rulesUpdatedAt"], self.data["meta"]["updatedAt"])
         self.assertEqual(sorted(info["uiLangs"]), sorted(EXPECTED_LANGUAGES))
         self.assertEqual(info["emptyValues"], [])
 

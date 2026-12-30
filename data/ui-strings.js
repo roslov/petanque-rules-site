@@ -24,6 +24,7 @@
       articleLabel: 'Стаття',
       sourceAttribution: 'Джерело: roslov/petanque-rules (FIPJP)',
       developerAttribution: 'Розробив Олександр Рослов',
+      lastUpdated: 'Останнє оновлення:',
       skipToContent: 'Перейти до змісту',
       languages: {
         uk: 'Українська',
@@ -52,6 +53,7 @@
       articleLabel: 'Article',
       sourceAttribution: 'Source: roslov/petanque-rules (FIPJP)',
       developerAttribution: 'Developed by Oleksandr Roslov',
+      lastUpdated: 'Last updated:',
       skipToContent: 'Skip to content',
       languages: {
         uk: 'Українська',
@@ -80,6 +82,7 @@
       articleLabel: 'Article',
       sourceAttribution: 'Source : roslov/petanque-rules (FIPJP)',
       developerAttribution: 'Développé par Oleksandr Roslov',
+      lastUpdated: 'Dernière mise à jour :',
       skipToContent: 'Aller au contenu',
       languages: {
         uk: 'Українська',
