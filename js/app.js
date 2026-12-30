@@ -17,7 +17,8 @@
     previousArticle: 'prevArticle',
     nextArticle: 'nextArticle',
     sourceAttribution: 'sourceAttribution',
-    developerAttribution: 'developerAttribution'
+    developerAttribution: 'developerAttribution',
+    lastUpdated: 'lastUpdated'
   };
 
   /* ==========================================================================
@@ -195,6 +196,36 @@
     return heading;
   }
 
+  function formatUpdatedAt(isoString, lang, timeZone) {
+    if (typeof isoString !== 'string') {
+      return '';
+    }
+    var trimmed = isoString.trim();
+    if (!trimmed) {
+      return '';
+    }
+    var date = new Date(trimmed);
+    if (isNaN(date.getTime())) {
+      return '';
+    }
+    var locale = isValidLang(lang) ? lang : DEFAULT_LANG;
+    var options = {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    };
+    if (typeof timeZone === 'string' && timeZone.trim()) {
+      options.timeZone = timeZone.trim();
+    }
+    try {
+      if (typeof Intl !== 'undefined' && typeof Intl.DateTimeFormat === 'function') {
+        return new Intl.DateTimeFormat(locale, options).format(date);
+      }
+    } catch (_err) {
+      // Fall back to ISO string if locale/timezone formatting fails
+    }
+    return trimmed;
+  }
+
   /* ==========================================================================
      Browser Application
      ========================================================================== */
@@ -270,6 +301,8 @@
       compareView: document.getElementById('compare-view'),
       prevBtn: document.getElementById('prev-article-btn'),
       nextBtn: document.getElementById('next-article-btn'),
+      footerUpdated: document.getElementById('footer-updated'),
+      lastUpdatedTime: document.getElementById('last-updated-time'),
       mainContent: document.getElementById('main-content'),
       brandLink: document.querySelector('.brand-link')
     };
@@ -402,6 +435,21 @@
         var cb = els.compareCheckboxes[c];
         var cbLang = cb.getAttribute('data-compare-lang');
         cb.checked = state.compareLangs.indexOf(cbLang) !== -1;
+      }
+
+      // Last updated timestamp in footer (localized, visitor's local timezone)
+      if (els.footerUpdated && els.lastUpdatedTime) {
+        var updatedAt = rulesData.meta && rulesData.meta.updatedAt;
+        var formattedUpdatedAt = formatUpdatedAt(updatedAt, state.lang);
+        if (formattedUpdatedAt) {
+          els.lastUpdatedTime.setAttribute('datetime', updatedAt);
+          els.lastUpdatedTime.textContent = formattedUpdatedAt;
+          els.footerUpdated.hidden = false;
+        } else {
+          els.lastUpdatedTime.removeAttribute('datetime');
+          els.lastUpdatedTime.textContent = '';
+          els.footerUpdated.hidden = true;
+        }
       }
     }
 
@@ -805,6 +853,7 @@
     filterArticles: filterArticles,
     getAdjacentArticleIds: getAdjacentArticleIds,
     getArticleEyebrow: getArticleEyebrow,
+    formatUpdatedAt: formatUpdatedAt,
     normalizeCompareLangs: normalizeCompareLangs
   };
 

@@ -5,6 +5,7 @@
   var data = {
   "meta": {
     "source": "https://github.com/roslov/petanque-rules",
+    "updatedAt": "2026-12-08T13:23:33Z",
     "languages": [
       "uk",
       "en",
