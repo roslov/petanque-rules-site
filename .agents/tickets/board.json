@@ -39,7 +39,8 @@
       "TICKET-008",
       "TICKET-009",
       "TICKET-010",
-      "TICKET-011"
+      "TICKET-011",
+      "TICKET-012"
     ]
   },
   "tickets": {
@@ -170,6 +171,17 @@
       "retry_count": 0,
       "max_retries": 2,
       "path": ".agents/tickets/done/TICKET-011.md"
+    },
+    "TICKET-012": {
+      "title": "Sync UK/EN/FR rules translations from upstream v2.2.0 (1c0f0a4)",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-rules-sync",
+      "branch": "ticket/TICKET-012-rules-sync-2-2-0",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/done/TICKET-012.md"
     }
   }
 }
