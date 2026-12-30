@@ -40,7 +40,8 @@
       "TICKET-009",
       "TICKET-010",
       "TICKET-011",
-      "TICKET-012"
+      "TICKET-012",
+      "TICKET-013"
     ]
   },
   "tickets": {
@@ -182,6 +183,17 @@
       "retry_count": 0,
       "max_retries": 2,
       "path": ".agents/tickets/done/TICKET-012.md"
+    },
+    "TICKET-013": {
+      "title": "Sync rewritten Ukrainian rules translation from upstream v2.3.0 (464b6ab)",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [],
+      "assigned_to": "dev-rules-sync-2",
+      "branch": "ticket/TICKET-013-rules-sync-2-3-0",
+      "retry_count": 0,
+      "max_retries": 2,
+      "path": ".agents/tickets/done/TICKET-013.md"
     }
   }
 }
