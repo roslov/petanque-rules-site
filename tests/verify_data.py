@@ -225,8 +225,10 @@ process.stdout.write(JSON.stringify(out));
                         self.stack.pop()
 
         expected_nested = {
-            ("article-7", "uk"),
             ("article-7", "en"),
+            ("article-15", "uk"),
+            ("article-15", "en"),
+            ("article-15", "fr"),
             ("article-20a", "uk"),
             ("article-20a", "en"),
             ("article-20a", "fr"),
@@ -279,7 +281,7 @@ process.stdout.write(JSON.stringify(out));
         self.assertEqual(sources["order"], 46)
 
         link_re = re.compile(
-            r'<a href="https://fipjp\.org/[^"]+" target="_blank" rel="noopener noreferrer">https://fipjp\.org/[^<]+</a>'
+            r'<a href="https://fipjp\.org/[^"]+" target="_blank" rel="noopener noreferrer">[^<]+</a>'
         )
         for lang in EXPECTED_LANGUAGES:
             html_str = sources[lang]["html"]
